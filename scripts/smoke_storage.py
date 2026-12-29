@@ -13,8 +13,10 @@ from urllib.request import Request, urlopen
 BASE = "http://127.0.0.1:8000"
 
 
-def request(path, method="GET"):
-    with urlopen(Request(BASE + path, method=method), timeout=3) as response:
+def request(path, method="GET", data=None):
+    body = json.dumps(data).encode() if data is not None else None
+    headers = {"Content-Type": "application/json"} if body else {}
+    with urlopen(Request(BASE + path, data=body, headers=headers, method=method), timeout=3) as response:
         return json.load(response)
 
 
@@ -51,7 +53,22 @@ def main():
         db = Path(directory) / "research.sqlite3"
         first = start(db)
         try:
-            request("/api/step", "POST")
+            for _ in range(10):
+                request("/api/step", "POST")
+            request("/api/scientist")
+            job = request("/api/experiments", "POST", {"ticks": 10, "seeds": [42],
+                          "baseline": {"population": 2}, "experimental": {"population": 2}})
+            request(f"/api/experiments/{job['id']}/start", "POST", {"approved": True})
+            for _ in range(200):
+                jobs = request("/api/experiments")
+                status = next(j["status"] for j in jobs if j["id"] == job["id"])
+                if status == "complete":
+                    break
+                if status == "failed":
+                    raise RuntimeError("Experiment failed.")
+                time.sleep(.1)
+            else:
+                raise RuntimeError("Experiment timed out.")
             before = request("/api/research/storage")
         finally:
             stop(first)
@@ -64,8 +81,14 @@ def main():
         new = {(r["session"], r["id"]) for r in after["lineage"]}
         if not old or not old <= new:
             raise SystemExit("Persisted lineage was missing after restart.")
+        for kind in ("discoveries", "experiments", "reports"):
+            if not before[kind] or not all(record in after[kind] for record in before[kind]):
+                raise SystemExit(f"Persisted {kind} were missing after restart.")
         print(json.dumps({"restart_verified": True, "previous_lineage_records": len(old),
-                          "retained_lineage_records": len(old & new)}))
+                          "retained_lineage_records": len(old & new),
+                          "retained_discoveries": len(before["discoveries"]),
+                          "retained_experiments": len(before["experiments"]),
+                          "retained_reports": len(before["reports"])}))
 
 
 if __name__ == "__main__":

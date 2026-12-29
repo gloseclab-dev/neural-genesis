@@ -14,12 +14,14 @@ The local candidate is technically ready for a limited alpha. Public distributio
 | Clean install | Fresh Python 3.13 virtual environment and npm ci succeeded in an isolated copy; tests and build passed |
 | Native offline startup | Windows launcher with `--skip-install` started both local services |
 | Browser | Development and production preview connected; play, pause, selection, brain, Cortex, Scientist and cinema checked |
-| Research persistence | Two separate backend processes retained 103 of 103 prior lineage records in a temporary database |
+| Research persistence | Two separate backend processes retained 103 of 103 prior lineage records, 7 discoveries, 1 experiment and 1 report in a temporary database |
 | Real Ollama | Installed `tinydolphin:latest` returned a validated proposal in 7,988.7 ms end to end; an unavailable loopback endpoint triggered native fallback |
-| Stability | 2,000 ticks, seed 42, 50 initial organisms, 5.855 s, 341.6 ticks/s, final population 2 |
+| Stability | 10,000 ticks, seed 42, 50 initial organisms, 6.904 s, final population 0, observer capped at 600 samples |
 | Security | Release candidate text scan found no matching secrets, personal paths or email addresses; local database and dependency artifacts are ignored |
 
 The Ollama smoke script advanced an isolated world while awaiting inference. The accepted proposal was recorded and applied before the fallback check. A previous larger-model request timed out. Responses and latency depend on the installed model and hardware.
+
+The stability run continued after extinction. Its average throughput therefore does not represent a populated world.
 
 Cloud adapter tests use mocked HTTP responses. No real cloud account or provider was tested. Credential redaction, consent validation and origin checks are covered by backend tests. The scanner is heuristic and does not replace human review.
 
