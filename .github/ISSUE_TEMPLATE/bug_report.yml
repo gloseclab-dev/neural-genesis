@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a reproducible problem in the local laboratory
+body:
+  - type: markdown
+    attributes:
+      value: "For security issues, use the private reporting guidance in SECURITY.md. Remove credentials and private data."
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, OS and browser
