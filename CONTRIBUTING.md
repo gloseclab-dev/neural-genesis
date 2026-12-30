@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve NEURAL GENESIS. Licensing is pending owner approval.
+Thanks for helping improve NEURAL GENESIS. Contributions are subject to the [MIT License](LICENSE).
 
 ## Development
 

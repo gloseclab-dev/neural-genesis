@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-alpha.1 — Unreleased
+## 0.1.0-alpha.1
 
 - First local-first artificial life laboratory alpha.
 - Seeded organisms, inherited neural networks and bounded mutations.
@@ -10,4 +10,4 @@
 - Cross-platform launchers, CI, graphics benchmark and release documentation.
 - Corrected Balanced frame pacing on 60 Hz displays.
 
-No public release or license has been finalized.
+Licensed under MIT. Cloud providers have been tested with simulated HTTP responses only.

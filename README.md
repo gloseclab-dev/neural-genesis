@@ -155,7 +155,7 @@ On Linux, replace the Python command with `.venv/bin/python`. Optional real Olla
 - Ollama can time out or produce invalid proposals. The Cortex falls back to native decisions.
 - Research history is available through JSON export after restart. The active world is not restored.
 - The interface visualizes a 2D world. Graphics performance depends on the browser and hardware.
-- MIT is recommended for this alpha. The owner must approve the license before public distribution.
+- Licensed under the [MIT License](LICENSE).
 
 ## Roadmap
 
@@ -166,4 +166,4 @@ On Linux, replace the Python command with `.venv/bin/python`. Optional real Olla
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) for development and review guidance. See [CHANGELOG.md](CHANGELOG.md) for release notes. Licensing remains pending owner approval.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for development and review guidance. See [CHANGELOG.md](CHANGELOG.md) for release notes. NEURAL GENESIS is distributed under the [MIT License](LICENSE).

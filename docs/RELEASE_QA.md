@@ -2,7 +2,7 @@
 
 ## Recommendation
 
-The local candidate is technically ready for a limited alpha. Public distribution remains **NO-GO** until the owner approves a license. MIT is recommended. No release, remote tag or push has been made.
+The local candidate is technically ready for a limited alpha. The owner approved the MIT License. Publication is gated on the full GitHub Actions matrix passing.
 
 ## Verified
 
@@ -49,4 +49,4 @@ With the local backend stopped, run `python scripts/smoke_storage.py` using the 
 - The GitHub connector reported an empty public repository with default branch `main` and no branches or commits. Local Git initially had no remote or commits.
 - Historical research is available through JSON export after restart. The active world is not restored.
 - Observations and small paired experiments do not establish general causation or learning.
-- The owner must approve licensing before public distribution. Review the initial commit and remote state again before pushing.
+- Review the published CI matrix before creating the release tag.
